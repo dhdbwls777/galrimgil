@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>합리적 확신 — AI 시대 주니어 회계사의 1년</title>
+<meta name="description" content="갈림길 3번, 결말 3가지. AI 시대 주니어 회계사가 되어 감사보고서에 이름을 쓰기까지의 1년을 걸어 보는 인터랙티브 스토리.">
+<meta property="og:title" content="합리적 확신">
+<meta property="og:description" content="AI 시대 주니어 회계사의 1년 · 갈림길 3번, 결말 3가지">
+<meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 화면 맨 위 시스템 막대 (노트북 화면 느낌) -->
+<header class="sysbar" aria-hidden="true">
+  <span class="sys-app"><i></i>감사관리 시스템</span>
+  <span class="sys-menu">파일 · 편집 · 보기 · 조서 · 도움말</span>
+  <span class="sys-right">
+    <svg viewBox="0 0 16 12"><path d="M8 11.2 1 4.2a10 10 0 0 1 14 0z" fill="currentColor" opacity=".9"/></svg>
+    <svg viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="8" rx="1.2" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+    <span id="sysDate">2026. 12. 31.</span><span id="sysTime">09:00</span>
+  </span>
+</header>
+
+<!-- 홈 화면: 업무 배정 -->
+<section id="home" class="screen home">
+  <div class="win home-win">
+    <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title">업무 배정 — ㈜대한 FY2026 결산 감사</span></div>
+    <div class="home-grid">
+      <article class="card">
+        <p class="kicker">갈림길 웹 · 인터랙티브 스토리</p>
+        <h1 class="title">합리적 확신</h1>
+        <p class="sub">AI 시대 주니어 회계사의 1년</p>
+
+        <table class="assign">
+          <tr><th>피감사회사</th><td>㈜대한 · FY2026 결산 감사</td></tr>
+          <tr><th>담당</th><td>나 · 이제 막 업무를 시작한 주니어 회계사</td></tr>
+          <tr><th>구성</th><td>선택에 따라 결말이 바뀐다</td></tr>
+          <tr><th>소요</th><td>약 25분</td></tr>
+        </table>
+
+        <h2>이야기</h2>
+        <p>당신은 이제 막 업무를 시작한 주니어 회계사다. 1월 결산 시즌, 첫 일은 차입금 대사.
+          재무상태표와 주석을 하나씩 맞추는 사이, AI 활용에 능한 동료는 AI로 차이 금액과 셀 주소까지 받아 온다.
+          감사보고서 작성자 서명란에 이름을 쓰는 날까지, 당신이 고른 길이 결말을 정한다.</p>
+
+        <h2>진행 방법</h2>
+        <ol class="how">
+          <li><span class="ico ico-cur" aria-hidden="true"></span><span>지도의 <b>파란 점</b>이 지금 당신이 서 있는 곳이다. 도착 안내를 누르면 조서가 열린다.</span></li>
+          <li><span class="ico ico-file" aria-hidden="true"></span><span>조서 안의 <b>엑셀 시트</b>를 열어 숫자를 직접 맞춰 본다. 파란 <b>셀 주소</b>를 누르면 그 행으로 간다. 점선 밑줄 친 용어는 누르면 뜻이 나온다.</span></li>
+          <li><span class="ico ico-fork" aria-hidden="true"></span><span><b>주황 표지</b>는 갈림길이다. 읽고 나서 두 경로 중 하나를 고른다.</span></li>
+          <li><span class="ico ico-walk" aria-hidden="true"></span><span>고르면 그 길을 따라 걸어간다. 회색으로 가려진 <b>미확인 구역</b>은 가 봐야 보인다.</span></li>
+        </ol>
+
+        <p class="note">이 이야기의 숫자와 AI의 경향은 같은 감사 과제를 AI에게 20번 맡긴 실험에서 왔다. 자세한 내용은 에필로그 끝 <b>실험 노트</b>에 있다.</p>
+
+        <div class="home-name">
+          <label for="homeName">회계사님의 이름을 알려주세요</label>
+          <div class="hn-row">
+            <input id="homeName" maxlength="12" autocomplete="off" placeholder="예: 김회계">
+            <div class="hn-sign"><small>감사조서 작성자</small><b id="homeSign" class="ghost">　</b></div>
+          </div>
+          <p class="warn">이 이름은 앞으로 모든 조서의 작성자란과, 마지막 감사보고서 서명란에 들어간다. <b>이름은 곧 책임이다.</b></p>
+        </div>
+
+        <div class="home-actions">
+          <button id="btnStart" class="btn primary">감사를 시작한다 <span aria-hidden="true">→</span></button>
+          <button id="btnContinue" class="btn" hidden>이어서 하기</button>
+        </div>
+        <p id="collected" class="collected" hidden></p>
+      </article>
+
+      <aside class="home-side">
+        <figure class="preview" aria-hidden="true">
+          <figcaption><b>경로 미리보기</b><span>서명란까지 · 갈림길 3</span></figcaption>
+          <svg id="preview"></svg>
+        </figure>
+        <div class="people">
+          <p class="people-hd">함께 일하는 사람</p>
+          <ul id="people"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 지도 + 조서 화면 -->
+<section id="game" class="screen game" hidden>
+  <header class="hud">
+    <button id="btnHome" class="hud-btn" aria-label="업무 배정 화면으로"><span aria-hidden="true">←</span> <span>업무 배정</span></button>
+    <div class="hud-mid"><span class="hud-title">㈜대한 FY2026</span><span class="crumb">/</span><span id="hudAct" class="hud-act">프롤로그</span></div>
+    <div class="hud-forks" aria-label="지나온 갈림길"><span>결정</span><i></i><i></i><i></i></div>
+  </header>
+  <div class="stage">
+    <div class="mappane">
+      <button id="toast" class="toast" hidden></button>
+      <div id="mapwrap" class="mapwrap">
+        <svg id="map" role="group" aria-label="이야기 지도"></svg>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="lg-me"></i>현재 위치</span><span><i class="lg-done"></i>지나온 길</span><span><i class="lg-plan"></i>예정 경로</span><span><i class="lg-fork"></i>갈림길</span>
+      </div>
+    </div>
+
+    <!-- 조서(상세 페이지): 넓은 화면에서는 오른쪽 패널, 좁은 화면에서는 전체 화면 -->
+    <div id="layer" class="layer" hidden>
+      <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="ref" tabindex="-1">
+        <div class="win-bar sheet-bar">
+          <span class="doc-ico" aria-hidden="true"></span>
+          <span class="win-title">감사조서 <b id="ref">P-0</b></span>
+          <button class="x" data-close aria-label="조서 닫기">×</button>
+        </div>
+        <div class="hd">
+          <div>피감사회사<b>㈜대한 FY2026</b></div>
+          <div>조서번호<b id="ref2">P-0</b></div>
+          <div>작성<b id="writer">나 (주니어)</b></div>
+          <div>검토<b id="rev">—</b></div>
+        </div>
+        <div class="body" id="body"></div>
+        <div class="foot"><span id="where">프롤로그</span><span>W/P</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script src="js/art.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
