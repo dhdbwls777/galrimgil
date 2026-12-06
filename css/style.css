@@ -388,6 +388,7 @@ details[open].ev > summary::after, .reveal[open] > summary::after { content: "ì 
 .draft { border: 1px solid var(--line2); border-radius: 8px; background: #fcfcfd; padding: 10px 14px; margin: 14px 0; font-size: 15px; line-height: 1.6; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .04); }
 .draft .lab { display: block; font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
 .draft p { margin: 0 !important; min-height: 1.6em; }
+.draft .dk { display: inline-block; min-width: 3.2em; font-weight: 700; color: var(--ink); }
 .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--blue); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .clock { font: 700 .72em var(--mono); color: #fff; background: var(--red); border-radius: 5px; padding: 3px 8px; vertical-align: middle; margin-right: 6px; font-variant-numeric: tabular-nums; display: inline-block; }
