@@ -495,7 +495,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 13.5px; line-hei
 .media.has img, .media.has video { width: 100%; border-radius: 10px; display: block; }
 /* 조서 안의 그림: 업무 화면에 붙은 '첨부 파일'처럼. 크기를 줄이고, 테두리를 두르고, 색을 조금 덜어 하얀 화면과 맞춘다 */
 .body .media.has { max-width: 540px; margin: 18px 0; padding: 8px 8px 0; background: #fff; border: 1px solid var(--line2); border-radius: 8px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); text-align: left; }
-.body .media.has img, .body .media.has video { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; filter: saturate(.78) brightness(1.06) contrast(.94); }
+.body .media.has img, .body .media.has video { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
 .media.has figcaption { display: flex; justify-content: flex-start; gap: 8px; align-items: center; padding: 7px 2px 8px; font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .media.has figcaption span { font-size: 10.5px; font-weight: 800; color: var(--soft); background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; padding: 1px 6px; }
 /* 결말 그림은 화면 가득, 원래 색 그대로 */

@@ -157,7 +157,7 @@ ${Array.from({ length: 6 }, (_, i) => `<path d="M0 ${205 + i * 16}C160 ${200 + i
 <g transform="rotate(18 470 210)"><rect x="420" y="200" width="110" height="12" rx="3" fill="#8a929c"/><rect x="530" y="197" width="70" height="18" rx="7" fill="#6b4a2e"/></g>
 ${Array.from({ length: 8 }, (_, i) => `<path d="M${120 + i * 24} ${232 + (i % 3) * 10}c8 -8 18 -4 14 4" stroke="#e7c99c" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}`;
 
-  /* 엑셀에서 하나씩: 밤늦은 엑셀 화면, 빨간 동그라미, 포스트잇 */
+  /* 엑셀에서 하나씩: 밤늦은 엑셀 화면, 노란 칸, 포스트잇 */
   SK.xl = `<rect width="640" height="300" fill="#1c2433"/>
 <rect x="70" y="20" width="500" height="250" rx="10" fill="#2b3340"/>
 <rect x="82" y="32" width="476" height="214" fill="#fff"/>
