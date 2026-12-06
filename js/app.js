@@ -411,13 +411,19 @@
     const end = st.seen.find(k => N[k].kind === 'end');
     const mine = end ? N[end].ending : -1;
     const forks = st.path.filter(p => p.id && st.snaps && st.snaps[p.id]);
+    /* 당신이 고른 길: 갈림길마다 한 줄 */
+    const myPath = st.path.filter(p => p.q && p.text);
     let d = .3;
     const nx = (step = 1) => (d += step).toFixed(1);
     return `<div class="epi-stage"><div class="epi-fog" aria-hidden="true"><i></i><i></i><i></i></div>
 ${E.lead.map(l => `<p class="epi-l" style="--d:${nx()}s">${l}</p>`).join('')}
 <ul class="epi-qs">${G.questions.map(q => `<li style="--d:${nx(1.3)}s">${q}</li>`).join('')}</ul>
-<p class="epi-close" style="--d:${nx(1.5)}s">${E.close}</p></div>
+${G.authorNote ? `<div class="epi-note" style="--d:${nx(1.3)}s"><span class="lab">작가의 말</span><p>${G.authorNote}</p></div>` : ''}
+<p class="epi-close" style="--d:${nx(1.5)}s">${E.close}</p>
+${E.closeSub ? `<p class="epi-close-sub" style="--d:${d.toFixed(1)}s">${E.closeSub}</p>` : ''}</div>
 <div class="epi-after" style="--d:${nx(1)}s">
+${myPath.length ? `<div class="redo mypath"><div class="redo-hd"><b>당신이 고른 길</b></div>
+<ol>${myPath.map(p => `<li><span>${p.q}</span>${p.text}${p.q === '갈림길 1' ? ' <small>(결말과 무관)</small>' : ''}</li>`).join('')}</ol></div>` : ''}
 <div class="redo"><div class="redo-hd"><b>다시 선택하시겠습니까?</b><span>모은 결말 <b>${got.length}</b> / ${G.endings.length}</span></div>
 <p>지나온 갈림길로 돌아가 다른 길을 고를 수 있다. 앞부분은 다시 읽지 않아도 된다.</p>
 <div class="redo-btns">${forks.map(p => `<button data-rewind="${p.id}"><small>${p.q} · ${N[p.id].label}</small>“${p.text}” 대신 다른 길로 ↺${N[p.id].converge ? `<em class="converge">${N[p.id].converge}</em>` : ''}</button>`).join('')}</div></div>
