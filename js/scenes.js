@@ -35,12 +35,12 @@
    ========================================================= */
 
 function media(n, text, src) {
-  /* 조서 안에서는 '첨부 파일'처럼 보이도록 파일 이름을 캡션으로 단다 (결말 그림에서는 CSS로 숨김) */
-  const cap = src ? `<figcaption><span>첨부</span>${src.split('/').pop()}</figcaption>` : '';
+  /* ?v= 는 그림을 바꿨을 때 브라우저가 예전 그림을 붙들고 있지 않도록 붙이는 표시 */
+  const url = src ? `${src}?v=1206` : '';
   if (src && /\.(mp4|webm)$/i.test(src)) {
-    return `<figure class="media has"><video src="${src}" autoplay muted loop playsinline aria-label="${text}"></video>${cap}</figure>`;
+    return `<figure class="media has"><video src="${url}" autoplay muted loop playsinline aria-label="${text}"></video></figure>`;
   }
-  if (src) return `<figure class="media has"><img src="${src}" alt="${text}" loading="lazy">${cap}</figure>`;
+  if (src) return `<figure class="media has"><img src="${url}" alt="${text}"></figure>`;
   return window.ART ? ART.sketch(String(n), text) : `<div class="media">이미지·영상 자리 ${n}<br>${text}</div>`;
 }
 const t = (word, shown) => `<button type="button" class="term" data-term="${word}">${shown || word}</button>`;
